@@ -1,0 +1,93 @@
+<html>
+	<head>
+		
+	<title></title>		
+	<div th:insert="Stylesheets"></div>
+
+	</head>
+	<body>
+		<div th:insert="Dashboard"></div>
+		<div class="container-fulid">
+			<div class="row">
+				<div class="col-md-7"></div>
+				<div class="col-md-5">
+					<form th:action="@{/register}" method="post" th:object="${user}" >
+				<div  class="card mt-2">
+						<div class="card-header  bg-success text-center text-white">
+							<h4>Registration Form</h4>
+						</div>
+						<div class="card-body">
+							
+							<div class="row">
+								<div class="col-md-6 mb-2">
+									<div>
+										<lable> User Name</lable>
+										<input type="text" class="form-control" th:field="*{user_name}" />
+									</div>
+								</div>
+								<div class="col-md-6 mb-2">
+								    <div>
+								        <lable> Gender</lable> <br>
+										<input type="radio"  value="Male" th:field="*{gender}" /> Male
+										<input type="radio"  value="Female" th:field="*{gender}" /> Female
+								     </div>
+                                </div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 mb-2">
+									<div>
+										<lable> Birth Date </lable>
+										<input type="date" class="form-control" th:field="*{birth_date}"/>
+									</div>
+								</div>
+								<div class="col-md-6 mb-2">
+								    <div>
+								        <lable> Email Address</lable> <br>
+										<input type="text" class="form-control" th:field="*{email_address}" />
+										
+								     </div>
+							    </div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 mb-2">
+									<div>
+										<lable> Mobile Number </lable>
+										<input type="text" class="form-control" th:field="*{mobile_number}" />
+									</div>
+								</div>
+								<div class="col-md-6 mb-2">
+								    <div>
+								        <lable> City</lable> <br>
+										<input type="text" class="form-control" th:field="*{city}" />
+										
+								     </div>
+							    </div>
+							</div>
+							<div class="row">
+
+								<div class="col-md-12 mb-2">
+								    <div>
+								        <lable> Select Role</lable> <br>
+										<select th:field="*{role_id}" class="form-control">
+											<option th:each="u:${roles}" th:value="${u.role_id}" th:text="${u.role_name}"></option>
+										</select>
+										
+								     </div>
+							    </div>
+							</div>
+							
+						</div>
+						<div class="card-footer">
+								<input type="submit" value="register" class="btn btn-success"/>
+								<p> Already register?<a href="/login"> Click here</a> to login</p>
+						</div>
+					</div>
+					</form>
+				</div>
+				<div class="col-md-1"></div>
+			
+			</div>
+		</div>
+
+</body>
+</html>

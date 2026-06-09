@@ -1,0 +1,32 @@
+	<div th:insert="Stylesheets"></div>	
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+		        <div class="container-fluid">
+		            <a href="#" class="navbar-brand">CIIT</a>
+		            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse4">
+		                <span class="navbar-toggler-icon"></span>
+		            </button>
+		            <div class="collapse navbar-collapse" id="navbarCollapse4">                
+		               <div class="navbar-nav ms-auto">
+						    <span th:if="${session.user == null}" class="nav-item nav-link text-white">
+						        <a href="/login"  >Login</a>
+						    </span>
+						    <span th:if="${session.user == null}" class="nav-item nav-link   text-white ">
+						        <a href="/register" style="text-emphasis-color:white ;"> Register</a>
+						    </span>
+
+						    
+						    <span th:if="${session.user != null}"  class="nav-item nav-link   text-white ">
+						        <a href="/logout">Logout</a>
+						    </span>
+                          
+						    <span th:if="${session.user != null}" class="nav-item nav-link  ms-2 text-white ">
+						        Welcome, <span th:text="${session.user.user_name}"></span>
+						    </span>
+						
+
+					   </div>
+		            </div>
+		        </div>        
+		    </nav>
+

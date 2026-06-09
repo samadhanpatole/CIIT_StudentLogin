@@ -1,0 +1,47 @@
+<html>
+	<head>
+		
+	<title></title>		
+	<div th:insert="Stylesheets"></div>
+
+	</head>
+	<body>
+		<div th:insert="Dashboard"></div>
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-2" style="padding-left: 0px;">
+					<div th:insert="SideMenus"></div>
+				</div>
+				<div class="col-md-10">
+
+
+
+      <div class="container-fluid">
+        <div class="row">
+			<div class="col-md-2"></div>
+			<div class="col-md-5">
+				
+					<div class="card-body">
+						<div>
+					           Welcome <b th:text="${u.user_name}"></b> <br>
+						      Birth Date= <b th:text="${u.birth_date}"></b> <br>
+						      Email Address=<b th:text="${u.email_address}"></b> <br>
+										
+						</div>	
+					</div>
+					</div>
+				
+			
+			<div class="col-md-5"></div>
+
+			</div>
+			</div>	
+			</div>
+			</div>
+			</div>
+			</body>
+			</html>	
+
+
+
+	 

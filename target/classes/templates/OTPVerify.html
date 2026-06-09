@@ -1,0 +1,50 @@
+
+<html>
+	<head>
+		
+	<title></title>		
+	<div th:insert="Stylesheets"></div>
+
+	</head>
+	<body>
+		<div th:insert="Dashboard"></div>
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-2">
+				</div>
+				<div class="col-md-10">
+
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-md-7"></div>
+		<div class="col-md-4">
+			<form th:action="@{/verify}" method="post" th:object="${form}" >
+			<div class="card mt-2">
+				<div class="card-header text-white bg-success text-center">
+					<h4> Login Form</h4>
+				</div>
+				<div class="card-body">
+						<div>
+							<lable> Enter OTP</lable>
+							<input type="text" class="form-control"  th:field="*{user_otp}"/>
+						</div>
+						
+				</div>
+				<div class="card-footer">
+					<input type="submit" value="verify" class="btn btn-success"/>
+					<p th:text="${msg}" style="color:green"></p>
+					<p th:text="${errormsg}" style="color:red"></p>
+				</div>
+
+						</div>
+						</form>
+
+		</div>
+		<div class="col-md-1"></div>
+	</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

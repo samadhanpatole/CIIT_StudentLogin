@@ -1,0 +1,51 @@
+<html>
+	<head>
+		
+	<title></title>		
+	<div th:insert="Stylesheets"></div>
+
+	</head>
+	<body>
+		<div th:insert="Dashboard"></div>
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-2">
+				</div>
+				<div class="col-md-10">
+					<div class="container-fluid">
+						<div class="row">
+							<div class="col-md-7"></div>
+							<div class="col-md-4">
+								<form th:action="@{/login}" method="post" th:object="${loginform}">
+									<div class="card">
+									<div class="card-header text-white bg-success text-center">
+										<h4> Login Form</h4>
+									</div>
+									<div class="card-body">
+											<div>
+												<lable> Email Address</lable>
+												<input type="text" class="form-control"  th:field="*{email_address}"  />
+											</div>
+											<div>
+												<lable> Password</lable>
+												<input type="password" class="form-control" th:field="*{password}"  />
+											</div>
+									</div>
+									<div class="card-footer">
+										<input type="submit" value="login" class="btn btn-success"/>
+										<p style="color:red" th:text="${msg}"></p>
+										<p> New User?<a href="/register"> Click here</a> to register</p>
+										<p> <a href="/forgotpassword"> Forgot password?</a></p>
+									</div>
+								</div>
+								</form>
+
+									</div>
+							<div class="col-md-1"></div>
+						</div>
+					</div>					
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
